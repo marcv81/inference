@@ -1,0 +1,32 @@
+server:
+  host: "127.0.0.1"
+  port: 8000
+
+scheduler:
+  load-timeout: 600s
+
+groups:
+  normal:
+    exclusive:
+      - qwen4-35b-a3b
+      - qwen3.8-27b
+
+models:
+
+  qwen4-35b-a3b:
+    model: /models/qwen4-35b-a3b-iq4r-v4-df2.rad
+    kv-cache-dtype: i8
+    max-num-seqs: 4
+    max-model-len: 200000
+    prefix-cache-mib: 2048
+    checkpoint-slots: 32
+    draft-window: adaptive
+    park: unload
+
+  qwen3.8-27b:
+    model: /models/qwen3.8-27b-iq4r-v4.rad
+    kv-cache-dtype: i8
+    max-num-seqs: 8
+    max-model-len: 200000
+    draft-window: adaptive
+    park: unload

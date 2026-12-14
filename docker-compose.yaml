@@ -1,0 +1,14 @@
+services:
+  radiance:
+    image: "stilldeadcode/radiance:2.9.0"
+    volumes:
+      - "./models:/models:ro"
+      - "./radiance.yaml:/etc/radiance/radiance.yaml:ro"
+    devices:
+      - "/dev/dri"
+      - "/dev/kfd"
+    # Required to browse the web UI without using an API key.
+    network_mode: "host"
+    restart: "unless-stopped"
+    stop_grace_period: "60s"
+    command: "--config /etc/radiance/radiance.yaml"
